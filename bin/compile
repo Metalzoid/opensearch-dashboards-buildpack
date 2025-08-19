@@ -146,6 +146,29 @@ then
 fi
 cmn::task::finish
 
+# -----------------------------------------------------------------------------
+
+cmn::step::start "Installing S3 Repository Plugin"
+
+export PATH="${build_dir}/bin:${PATH}"
+
+cmn::task::start "Installing repository-s3 plugin"
+if ! opensearch-dashboards-plugin install repository-s3; then
+	cmn::task::fail
+	cmn::output::warn <<- EOM
+		Unable to install repository-s3 plugin.
+		This might be due to network issues or plugin compatibility.
+		Continuing without S3 support.
+	EOM
+else
+	cmn::output::info "Successfully installed repository-s3 plugin"
+fi
+cmn::task::finish
+
+cmn::step::finish
+
+# -----------------------------------------------------------------------------
+
 cmn::task::start "Configuring"
 if ! cp "${buildpack_dir}/files/config/opensearch_dashboards.yml" \
 		"${build_dir}/config/opensearch_dashboards.yml" 2>/dev/null
