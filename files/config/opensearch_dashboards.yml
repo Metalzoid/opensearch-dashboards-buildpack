@@ -24,3 +24,16 @@ opensearch_security:
   readonly_mode:
     roles:
       - kibana_read_only
+
+# Configuration pour le plugin S3 et Scaleway
+plugins:
+  repository_s3:
+    # Configuration par défaut pour Scaleway Object Storage
+    default:
+      endpoint: "s3.fr-par.scw.cloud"
+      protocol: "https"
+      region: "fr-par"
+      # Ces paramètres seront configurés via les variables d'environnement
+      # access_key: ${SCW_ACCESS_KEY}
+      # secret_key: ${SCW_SECRET_KEY}
+      # bucket: ${SCW_BUCKET_NAME}
